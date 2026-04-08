@@ -1,6 +1,5 @@
 const mongoose = require("mongoose");
 const User = require("../models/user");
-const ServiceProvider = require("../models/serviceProvider");
 const bcrypt = require("bcrypt");
 const { generateToken } = require("../utils/jwt");
 
@@ -49,8 +48,6 @@ exports.registerUser = async (req, res) => {
                 contactNumber: user.contactNumber,
                 email: user.email,
                 role: user.role,
-                roles: user.roles || [],
-                sellerStatus: user.sellerStatus || "none",
             },
         });
     } catch (error) {
@@ -81,12 +78,6 @@ exports.loginUser = async (req, res) => {
             return res.status(401).json({ message: "Invalid credentials" });
         }
 
-        const serviceProviderRequest = await ServiceProvider.findOne({ user: user._id }).sort({ updatedAt: -1 });
-        const serviceProviderStatus = serviceProviderRequest ? serviceProviderRequest.status : "NONE";
-
-        console.log(`[DEBUG] Login Status for ${user.email}: ${serviceProviderStatus}`);
-
-        // ✅ Decide effective role at login time
         const effectiveRole = ADMIN_EMAILS.includes(user.email)
             ? "admin"
             : "user";
@@ -112,9 +103,6 @@ exports.loginUser = async (req, res) => {
                 contactNumber: user.contactNumber,
                 email: user.email,
                 role: effectiveRole,
-                roles: user.roles || [],
-                sellerStatus: user.sellerStatus || "none",
-                serviceProviderStatus: serviceProviderStatus,
             },
         };
         return res.status(200).json(responseData);
@@ -136,18 +124,8 @@ exports.getProfile = async (req, res) => {
             return res.status(404).json({ message: "User not found" });
         }
 
-        // Explicitly cast to ObjectId
-        const userId = new mongoose.Types.ObjectId(req.user.id);
-        const serviceProviderRequest = await ServiceProvider.findOne({ user: userId }).sort({ updatedAt: -1 });
-        const serviceProviderStatus = serviceProviderRequest ? serviceProviderRequest.status : "NONE";
-
-        console.log(`[DEBUG] Profile Status for ${user.email}: ${serviceProviderStatus}`);
-
         return res.status(200).json({
             ...user.toObject(),
-            roles: user.roles || [],
-            sellerStatus: user.sellerStatus || "none",
-            serviceProviderStatus,
         });
     } catch (error) {
         return res.status(500).json({
@@ -157,41 +135,3 @@ exports.getProfile = async (req, res) => {
     }
 };
 
-/* ================= SWITCH ROLE ================= */
-
-exports.switchRole = async (req, res) => {
-    try {
-        const user = await User.findById(req.user.id);
-
-        if (!user) {
-            return res.status(404).json({ message: "User not found" });
-        }
-
-        if (user.role === "admin") {
-            return res.status(403).json({
-                message: "Admin role cannot be switched",
-            });
-        }
-
-        if (!user.isRoleSwitchEnabled) {
-            return res.status(403).json({
-                message: "Role switch not enabled for this user",
-            });
-        }
-
-        user.role =
-            user.role === "user" ? "service_provider" : "user";
-
-        await user.save();
-
-        return res.status(200).json({
-            message: "Role switched successfully",
-            newRole: user.role,
-        });
-    } catch (error) {
-        return res.status(500).json({
-            message: "Server error",
-            error: error.message,
-        });
-    }
-};

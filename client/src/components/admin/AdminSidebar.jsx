@@ -14,14 +14,6 @@ const AdminSidebar = () => {
           <LayoutDashboard size={18} /> Dashboard
         </NavLink>
 
-        {/* <NavLink to="/admin/service-providers" className="block p-2 rounded hover:bg-green-50">
-          <Users size={18} /> Service Providers
-        </NavLink> */}
-
-        {/* <NavLink to="/admin/seller-requests" className="block p-2 rounded hover:bg-green-50">
-          <Store size={18} /> Seller Requests
-        </NavLink> */}
-
         <NavLink to="/admin/grievances" className="block p-2 rounded hover:bg-green-50">
           <MessageSquare size={18} /> Grievances
         </NavLink>

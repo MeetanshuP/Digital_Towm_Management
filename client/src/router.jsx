@@ -9,7 +9,6 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import News from "./pages/News";
 import Services from "./pages/Services";
-import BecomeServiceProvider from "./pages/BecomeServiceProvider";
 import Grievance from "./pages/Grievance";
 import Marketplace from "./pages/Marketplace";
 import Events from "./pages/Events";
@@ -17,10 +16,8 @@ import Profile from "./pages/Profile";
 
 import AdminLayout from "./components/admin/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
-import ServiceProviderRequests from "./pages/admin/ServiceProviderRequests";
 import GrievanceManagement from "./pages/admin/GrievanceManagement";
 import AdminEvents from "./pages/admin/AdminEvents";
-import SellerRequests from "./pages/admin/SellerRequests";
 import AdminNews from "./pages/admin/AdminNews";
 
 const Approutes = () => {
@@ -32,8 +29,7 @@ const Approutes = () => {
     const showNavbar =
         user &&
         !hideNavbarPaths.includes(location.pathname) &&
-        !location.pathname.startsWith("/admin") &&
-        !location.pathname.startsWith("/seller");
+        !location.pathname.startsWith("/admin");
 
     return (
         <div className="min-h-screen bg-gray-50">
@@ -44,11 +40,10 @@ const Approutes = () => {
 
                 <Routes>
 
-                    {/* Buyer Routes */}
+                    {/* User Routes */}
                     <Route path="/" element={<PrivateRoute><Home /></PrivateRoute>} />
                     <Route path="/news" element={<PrivateRoute><News /></PrivateRoute>} />
                     <Route path="/services" element={<PrivateRoute><Services /></PrivateRoute>} />
-                    <Route path="/become-service-provider" element={<PrivateRoute><BecomeServiceProvider /></PrivateRoute>} />
                     <Route path="/grievance" element={<PrivateRoute><Grievance /></PrivateRoute>} />
                     <Route path="/marketplace" element={<PrivateRoute><Marketplace /></PrivateRoute>} />
                     <Route path="/events" element={<PrivateRoute><Events /></PrivateRoute>} />
@@ -57,8 +52,6 @@ const Approutes = () => {
                     {/* Admin Routes */}
                     <Route path="/admin" element={<PrivateRoute role="admin"><AdminLayout /></PrivateRoute>}>
                         <Route index element={<Dashboard />} />
-                        <Route path="service-providers" element={<ServiceProviderRequests />} />
-                        <Route path="seller-requests" element={<SellerRequests />} />
                         <Route path="grievances" element={<GrievanceManagement />} />
                         <Route path="events" element={<AdminEvents />} />
                         <Route path="news" element={<AdminNews />} />

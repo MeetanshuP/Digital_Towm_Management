@@ -25,26 +25,10 @@ const UserSchema = new Schema({
     phone: {
         type: String,
     },
-    address: {
-        street: String,
-        city: String,
-        state: String,
-        pincode: String,
-    },
     role: {
         type: String,
         enum: ["user", "admin"],
         default: "user",
-    },
-    roles: {
-        type: [String],
-        enum: ["seller", "service_provider"],
-        default: [],
-    },
-    sellerStatus: {
-        type: String,
-        enum: ["none", "pending", "approved", "rejected"],
-        default: "none",
     },
     isRoleSwitchEnabled: {
         type: Boolean,

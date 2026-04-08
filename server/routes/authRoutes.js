@@ -10,13 +10,11 @@ const {
     registerUser,
     loginUser,
     getProfile,
-    switchRole,
 } = require("../controllers/authController");
 
 router.post('/register', registerUser);
 router.post('/login', loginUser);
 router.get('/profile', authMiddleware, getProfile);
-router.patch('/switch-role', authMiddleware, switchRole);
 
 router.get('/admin-only', authMiddleware, rbacMiddleware(['admin']),
     (req, res) => {

@@ -6,7 +6,6 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [isSellerMode, setIsSellerMode] = useState(false);
 
     useEffect(() => {
         const token = sessionStorage.getItem('token');
@@ -18,9 +17,7 @@ export const AuthProvider = ({ children }) => {
         }
     }, []);
 
-    const toggleSellerMode = () => {
-        setIsSellerMode(prev => !prev);
-    };
+
     const refreshUser = async () => {
         const token = sessionStorage.getItem("token");
         if (token) {
@@ -35,11 +32,7 @@ export const AuthProvider = ({ children }) => {
             setUser({
                 ...res.data,
                 role: res.data.role || 'user',
-                serviceProviderStatus: res.data.serviceProviderStatus || 'NONE',
-                sellerStatus: res.data.sellerStatus || 'none',
-                roles: res.data.roles || [],
             });
-
         } catch (err) {
             sessionStorage.removeItem('token');
             setUser(null);
@@ -53,9 +46,6 @@ export const AuthProvider = ({ children }) => {
         setUser({
             ...userData,
             role: userData.role || 'user',
-            serviceProviderStatus: userData.serviceProviderStatus || 'NONE',
-            sellerStatus: userData.sellerStatus || 'none',
-            roles: userData.roles || [],
         });
 
     };
@@ -65,26 +55,6 @@ export const AuthProvider = ({ children }) => {
         setUser(null);
     };
 
-    const applyForServiceProvider = async (formData) => {
-        const token = sessionStorage.getItem('token');
-
-        const res = await axios.post(
-            '/service-provider/apply',
-            formData,
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                },
-            }
-        );
-
-        setUser((prev) => ({
-            ...prev,
-            serviceProviderStatus: 'PENDING',
-        }));
-
-        return res.data;
-    };
 
     return (
         <AuthContext.Provider value={{
@@ -92,9 +62,6 @@ export const AuthProvider = ({ children }) => {
             loading,
             login,
             logout,
-            applyForServiceProvider,
-            isSellerMode,
-            toggleSellerMode,
             refreshUser,
         }}>
 

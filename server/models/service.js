@@ -24,12 +24,6 @@ const ServiceSchema = new Schema({
         type: String,
         // required: true
     },
-    provider : {
-        type : Schema.Types.ObjectId,
-        ref : "ServiceProvider",
-        required : true,
-        // default: null
-    },
     contactNumber: {
         type: String,
     },
@@ -53,7 +47,6 @@ const ServiceSchema = new Schema({
     { timestamps: true },
 );
 
-ServiceSchema.index({ provider: 1 });
 ServiceSchema.index({ location: "2dsphere" });
 
 const Service = model("Service", ServiceSchema);

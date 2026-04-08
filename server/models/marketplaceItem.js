@@ -13,11 +13,6 @@ const MarketplaceItemSchema = new Schema ({
         required : true,
         min : 0,
     },
-    seller : {
-        type : Schema.Types.ObjectId,
-        ref : "User",
-        required : true,
-    },
     category : {
         type: Schema.Types.ObjectId,
         ref: "MarketplaceCategory",

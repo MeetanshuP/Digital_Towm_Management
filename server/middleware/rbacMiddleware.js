@@ -37,10 +37,6 @@ const rbacMiddleware = (allowedRoles = []) => {
 
 // Specific helpers
 const isAdmin = rbacMiddleware(["admin"]);
-const isSeller = rbacMiddleware(["seller"]);
-const isServiceProvider = rbacMiddleware(["service_provider"]);
 
 module.exports = rbacMiddleware;
 module.exports.isAdmin = isAdmin;
-module.exports.isSeller = isSeller;
-module.exports.isServiceProvider = isServiceProvider;

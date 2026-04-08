@@ -36,8 +36,6 @@ app.use("/api/services", require("./routes/serviceRoutes"));
 app.use("/api/marketplace", require("./routes/marketplaceRoutes"));
 app.use("/api/grievances", require("./routes/grievanceRoutes"));
 app.use("/api/upload", require("./routes/uploadRoutes"));
-app.use("/api/service-provider", require("./routes/serviceProviderRoutes"));
-app.use("/api/admin", require("./routes/adminServiceProviderRoutes"));
 app.use("/api/admin", require("./routes/adminGrievanceRoutes"));
 app.use("/api/location", require("./routes/location"));
 app.use("/api/places", require("./routes/places"));
