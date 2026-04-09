@@ -59,6 +59,7 @@ Follow these steps to run the Digital Town Management project locally.
 Before you start, make sure you have the following installed on your machine:
 - **Node.js** (v16.14.0 or higher recommended)
 - **MongoDB** (Ensure MongoDB is running locally, or have a MongoDB Atlas connection string)
+- **PostgreSQL** (with `psql` shell installed)
 - **Git**
 - **Docker** (optional, for running Redis)
 
@@ -94,7 +95,28 @@ sudo systemctl start redis-server
 sudo systemctl enable redis-server
 ```
 
-### Step 3: Backend Setup
+### Step 3: PostgreSQL Database Setup
+The application requires PostgreSQL for certain database features.
+
+1. **Install PostgreSQL and `psql`**
+   - **Windows/Mac**: Download the installer from the [PostgreSQL website](https://www.postgresql.org/download/). Ensure you install the `psql` command-line tools.
+   - **Linux (Ubuntu/Debian)**:
+     ```bash
+     sudo apt update
+     sudo apt install postgresql postgresql-contrib
+     ```
+
+2. **Create Database and Import Dump File**
+   Open your terminal in the directory where `geo_db_backup.dump` is located and run:
+
+   ```bash
+   # Create a new database (you will be prompted for the postgres user password)
+   psql -U postgres -c "CREATE DATABASE geo_db;"
+   
+    pg_restore -U postgres -d geo_db -1 geo_db_backup.dump
+   ```
+
+### Step 4: Backend Setup
 Open a terminal window inside the main folder and navigate to the backend directory:
 ```bash
 cd server
@@ -105,12 +127,15 @@ npm install
 ```
 Create a `.env` file in the `server` folder and add the following required environment variables:
 ```env
-PORT=5000
-MONGODB_URI=mongodb://localhost:27017/digital_town
-JWT_SECRET=your_super_secret_key
-REDIS_HOST=127.0.0.1
-REDIS_PORT=6379
-# You may optionally need keys for maps or cloud storage depending on the project setup
+PORT=8000
+MONGO_URI=mongodb://127.0.0.1:27017/digital_town_management
+JWT_SECRET=your_jwt_secret
+JWT_EXPIRES_IN=7d
+CLOUDINARY_CLOUD_NAME=de2wqlir6
+CLOUDINARY_API_KEY=574191596365877
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+DB_PASSWORD=your_db_password(postgres)
+NEWS_API_KEY=81d0f07a763b4a8eb7deb5553a38ad88
 ```
 Start the backend server:
 ```bash
@@ -119,7 +144,7 @@ npm start
 npm run dev
 ```
 
-### Step 4: Frontend Setup
+### Step 5: Frontend Setup
 Open a second terminal window inside the main folder and navigate to the frontend directory:
 ```bash
 cd client
@@ -128,16 +153,16 @@ Install frontend dependencies:
 ```bash
 npm install
 ```
-Create a `.env` file in the `client` folder (if using Vite, prefix with `VITE_`):
+Create a `.env` file in the `client` folder and add the following:
 ```env
-VITE_API_BASE_URL=http://localhost:5000/api
+VITE_API_BASE_URL=http://localhost:8000
 ```
 Start the frontend application:
 ```bash
 npm run dev
 ```
 
-### Step 5: Access the Application
+### Step 6: Access the Application
 Once both the backend and frontend are running, you can access the application!
 Open your web browser and go to the URL provided by Vite, typically:
 [http://localhost:5173/](http://localhost:5173/) (Default Vite port)
